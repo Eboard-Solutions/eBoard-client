@@ -39,7 +39,7 @@ export function SuperAdminPageHeader({
 }: SuperAdminPageHeaderProps) {
   return (
     <div
-      className={`relative overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br ${gradient} p-6 sm:p-8 text-white shadow-lg shadow-violet-500/20`}
+      className={`relative overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br ${gradient} p-6 sm:p-8 text-white shadow-lg shadow-black/10`}
     >
       {/* Decorative orbs */}
       <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/10 pointer-events-none" />

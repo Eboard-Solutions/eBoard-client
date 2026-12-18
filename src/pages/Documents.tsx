@@ -915,7 +915,7 @@ function DocumentRow({
               {doc.version != null && doc.version > 1 && (
                 <Badge
                   variant="outline"
-                  className="text-xs px-1.5 py-0 h-4.5 text-muted-foreground border-dashed"
+                  className="text-xs px-1.5 py-0 h-[18px] text-muted-foreground border-dashed"
                 >
                   v{doc.version}
                 </Badge>
@@ -951,7 +951,7 @@ function DocumentRow({
                   <Badge
                     key={tag}
                     variant="secondary"
-                    className="text-xs px-1.5 py-0 h-4.5"
+                    className="text-xs px-1.5 py-0 h-[18px]"
                   >
                     {tag}
                   </Badge>
@@ -959,7 +959,7 @@ function DocumentRow({
                 {doc.tags!.length > 3 && (
                   <Badge
                     variant="secondary"
-                    className="text-xs px-1.5 py-0 h-4.5 text-muted-foreground"
+                    className="text-xs px-1.5 py-0 h-[18px] text-muted-foreground"
                   >
                     +{doc.tags!.length - 3}
                   </Badge>
@@ -1067,7 +1067,7 @@ function DocumentCard({
             {doc.version != null && doc.version > 1 && (
               <Badge
                 variant="outline"
-                className="text-xs px-1.5 py-0 h-4.5 text-muted-foreground border-dashed"
+                className="text-xs px-1.5 py-0 h-[18px] text-muted-foreground border-dashed"
               >
                 v{doc.version}
               </Badge>
@@ -1087,7 +1087,7 @@ function DocumentCard({
               <Badge
                 key={tag}
                 variant="secondary"
-                className="text-xs px-1.5 py-0 h-4.5"
+                className="text-xs px-1.5 py-0 h-[18px]"
               >
                 {tag}
               </Badge>
@@ -1095,7 +1095,7 @@ function DocumentCard({
             {doc.tags!.length > 3 && (
               <Badge
                 variant="secondary"
-                className="text-xs px-1.5 py-0 h-4.5 text-muted-foreground"
+                className="text-xs px-1.5 py-0 h-[18px] text-muted-foreground"
               >
                 +{doc.tags!.length - 3}
               </Badge>

@@ -194,7 +194,7 @@ export function Finance() {
               <DollarSign className="h-4 w-4 text-muted-foreground" />
             </div>
             <p className="text-2xl font-bold">{formatCurrency(totalAllocated)}</p>
-            <p className="text-xs text-muted-foreground mt-1">Fiscal Year 2024</p>
+            <p className="text-xs text-muted-foreground mt-1">Fiscal Year {new Date().getFullYear()}</p>
           </CardContent>
         </Card>
 

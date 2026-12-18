@@ -20,13 +20,9 @@ function useSaCollapsed() {
     const sync = () => setCollapsed(localStorage.getItem('sa-sidebar-collapsed') === 'true');
     window.addEventListener('storage', sync);
     window.addEventListener('eboard:sa-sidebar-toggle', sync);
-    // Poll once a second as a final safety net; cheap and covers same-tab
-    // toggles in the SA sidebar that don't dispatch the event.
-    const id = window.setInterval(sync, 1000);
     return () => {
       window.removeEventListener('storage', sync);
       window.removeEventListener('eboard:sa-sidebar-toggle', sync);
-      window.clearInterval(id);
     };
   }, []);
   return collapsed;

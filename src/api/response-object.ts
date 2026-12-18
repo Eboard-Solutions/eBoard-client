@@ -43,12 +43,12 @@ export class ResponseObject<T> {
 
     static fromObject<T>(data: any): ResponseObject<T> {
         return new ResponseObject<T>(
-            data.statusCode || 0,
-            data.message || '',
-            data.data || null,
-            data.totalRecords || null,
-            data.totalPages || null,
-            data.currentPage || null,
+            data.statusCode ?? 0,
+            data.message ?? '',
+            data.data ?? null,
+            data.totalRecords ?? null,
+            data.totalPages ?? null,
+            data.currentPage ?? null,
             data.isLast ?? null
         );
     }

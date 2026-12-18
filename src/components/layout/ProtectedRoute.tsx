@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useLocation } from 'wouter';
+import { jwtDecode } from 'jwt-decode';
 import { TokenService } from '@/api/client';
 
 interface ProtectedRouteProps {
@@ -18,6 +19,21 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
     const user = TokenService.getUser<{ role: string }>();
 
     if (!token) {
+      setLocation('/auth/signin');
+      setStatus('denied');
+      return;
+    }
+
+    try {
+      const { exp } = jwtDecode<{ exp?: number }>(token);
+      if (exp && exp * 1000 < Date.now()) {
+        TokenService.clearTokens();
+        setLocation('/auth/signin');
+        setStatus('denied');
+        return;
+      }
+    } catch {
+      TokenService.clearTokens();
       setLocation('/auth/signin');
       setStatus('denied');
       return;
@@ -41,7 +57,7 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
     }
 
     setStatus('allowed');
-  }, []); // runs once on mount after localStorage is populated
+  }, [requiredRoles, setLocation]);
 
   if (status === 'checking') return null;
   if (status === 'denied')   return null;

@@ -22,7 +22,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 
-import authService from '@/lib/auth';
+import { authService } from '@/lib/auth';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

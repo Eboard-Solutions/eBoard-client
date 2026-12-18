@@ -146,7 +146,7 @@ export function UpcomingMeetingsWidget({ meetings, meetingsRoute = '/meetings' }
         );
       })}
 
-      {meetings.length === 5 && (
+      {meetings.length >= 5 && (
         <Link
           href={meetingsRoute}
           className="block text-center text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline pt-1"

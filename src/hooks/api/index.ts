@@ -28,6 +28,7 @@ export {
   useAssignRole,
   useChangeRole,
   useToggleUserStatus,
+  useCreateSuperAdmin,
   USERS_QUERY_KEYS,
 } from './useUsers';
 
@@ -197,6 +198,7 @@ export {
 export {
   useOrganisations,
   useOrganisationById,
+  useMyOrganisation,
   usePendingOrganisations,
   useRegisterOrganisation,
   useUpdateOrganisation,

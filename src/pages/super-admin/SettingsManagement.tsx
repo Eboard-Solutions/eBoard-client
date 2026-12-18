@@ -74,11 +74,11 @@ export function SettingsManagement() {
     );
   }
 
-  const orgS = form.organizationSettings ?? settings?.organizationSettings ?? {} as any;
-  const memS = form.memberSettings ?? settings?.memberSettings ?? {} as any;
-  const notS = form.notificationSettings ?? settings?.notificationSettings ?? {} as any;
-  const secS = form.securitySettings ?? settings?.securitySettings ?? {} as any;
-  const intS = form.integrationSettings ?? settings?.integrationSettings ?? {} as any;
+  const orgS = form.organizationSettings ?? settings?.organizationSettings ?? {} as Partial<PlatformSettings['organizationSettings']>;
+  const memS = form.memberSettings ?? settings?.memberSettings ?? {} as Partial<PlatformSettings['memberSettings']>;
+  const notS = form.notificationSettings ?? settings?.notificationSettings ?? {} as Partial<PlatformSettings['notificationSettings']>;
+  const secS = form.securitySettings ?? settings?.securitySettings ?? {} as Partial<PlatformSettings['securitySettings']>;
+  const intS = form.integrationSettings ?? settings?.integrationSettings ?? {} as Partial<PlatformSettings['integrationSettings']>;
 
   return (
     <div className="space-y-6">

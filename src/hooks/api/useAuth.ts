@@ -1,6 +1,7 @@
 // src/hooks/api/useAuth.ts
 // React Query hooks for authentication
 
+import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { authService } from '@/api/services';
 import { TokenService } from '@/api/client';
@@ -26,13 +27,18 @@ export const AUTH_QUERY_KEYS = {
 // hooks/api/useAuth.ts
 export function useCurrentUser() {
   const result = useQuery({
-    queryKey: ['auth', 'me'],
+    queryKey: AUTH_QUERY_KEYS.me,
     queryFn:  () => authService.getMe(),
     staleTime: 1000 * 60 * 15,
+    enabled: !!TokenService.getAccessToken(),
   });
-  if (result.data) {
-    try { TokenService.setUser(result.data as any); } catch { /* ignore */ }
-  }
+
+  useEffect(() => {
+    if (result.data) {
+      try { TokenService.setUser(result.data); } catch { /* ignore */ }
+    }
+  }, [result.data]);
+
   return result;
 }
 

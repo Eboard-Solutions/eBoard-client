@@ -15,6 +15,7 @@ export function useMessageThreads() {
     queryFn: () => messagesService.getThreads(),
     staleTime: 60 * 1000,
     refetchInterval: 60 * 1000,
+    refetchIntervalInBackground: false,
     refetchOnWindowFocus: true,
   });
 }
@@ -50,6 +51,9 @@ export function useMarkThreadRead() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (threadId: string) => messagesService.markThreadRead(threadId),
-    onSuccess: () => qc.invalidateQueries({ queryKey: messageKeys.threads() }),
+    onSuccess: (_, threadId) => {
+      qc.invalidateQueries({ queryKey: messageKeys.thread(threadId) });
+      qc.invalidateQueries({ queryKey: messageKeys.threads() });
+    },
   });
 }

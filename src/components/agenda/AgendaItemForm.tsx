@@ -26,19 +26,16 @@ const AgendaItemForm: React.FC<Props> = ({
   onCancel,
   onDelete
 }) => {
-  const [formData, setFormData] = useState<CreateAgendaItemData>({
-    orderIndex: 0,
-    type: 'discussion',
-    title: '',
-    description: '',
-    duration: 15,
-    presenterId: '',
-    presenterName: '',
-    notes: '',
-  });
-
-  // Use item prop directly - no useEffect needed for controlled form
-// Removed defaultData - form is now fully controlled
+  const [formData, setFormData] = useState<CreateAgendaItemData>(() => ({
+    orderIndex: item?.orderIndex ?? 0,
+    type: (item?.type as ItemType) ?? 'discussion',
+    title: item?.title ?? '',
+    description: item?.description ?? '',
+    duration: item?.duration ?? 15,
+    presenterId: item?.presenterId ?? '',
+    presenterName: item?.presenterName ?? '',
+    notes: item?.notes ?? '',
+  }));
 
 
   const handleSubmit = (e: React.FormEvent) => {

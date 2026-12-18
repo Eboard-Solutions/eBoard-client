@@ -655,7 +655,7 @@ function MainSidebarInner({
 // useState() avoids the layout flash that would happen if we hydrated in an
 // effect after first paint.
 
-const COLLAPSED_KEY = "eboard-sidebar-collapsed";
+const COLLAPSED_KEY = "sidebar-collapsed";
 
 function usePersistCollapsed(collapsed: boolean) {
   useEffect(() => {

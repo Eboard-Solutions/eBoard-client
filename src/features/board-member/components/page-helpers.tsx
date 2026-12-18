@@ -19,7 +19,7 @@ export function PageHeader({
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-3">
         <div className={`h-10 w-10 rounded-2xl ${color} flex items-center justify-center shadow-sm shadow-black/10`}>
-          <Icon className="h-4.5 w-4.5 text-white" />
+          <Icon className="h-[18px] w-[18px] text-white" />
         </div>
         <div className="min-w-0">
           <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-balance">{title}</h1>

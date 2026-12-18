@@ -28,7 +28,7 @@ import {
   Building2,
 } from 'lucide-react';
 
-import authService from '@/lib/auth';
+import { authService } from '@/lib/auth';
 
 const ROUTES = {
   dashboard: '/',

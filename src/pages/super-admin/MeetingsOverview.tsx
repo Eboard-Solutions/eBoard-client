@@ -24,7 +24,7 @@ const statusConfig: Record<MeetingStatus, { label: string; color: string; icon: 
 
 const formatIcons: Record<string, React.ElementType> = {
   online: Video,
-  'in-person': MapPin,
+  physical: MapPin,
   hybrid: Monitor,
 };
 

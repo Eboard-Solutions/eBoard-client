@@ -48,6 +48,10 @@ export function useNotifications(filters?: NotificationFilters) {
   return useQuery({
     queryKey: notificationKeys.list(filters || {}),
     queryFn: () => NotificationsService.getAll(filters),
+    staleTime: 30 * 1000,
+    refetchInterval: 60 * 1000,
+    refetchIntervalInBackground: false,
+    refetchOnWindowFocus: true,
   });
 }
 

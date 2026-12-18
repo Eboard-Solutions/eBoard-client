@@ -151,22 +151,25 @@ export function ActivateAccount() {
                   >
                     Confirm password
                   </Label>
-                  <Input
-                    id="confirmPassword"
-                    type="password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    onBlur={() => setTouched(t => ({ ...t, confirm: true }))}
-                    aria-invalid={passwordMismatch || undefined}
-                    minLength={8}
-                    className={`h-12 bg-white dark:bg-slate-800 rounded-xl focus:ring-2 transition-all ${
-                      passwordMismatch
-                        ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
-                        : 'border-slate-200 dark:border-slate-700 focus:border-sky-500 focus:ring-sky-500/20'
-                    }`}
-                    placeholder="Re-enter your password"
-                    autoComplete="new-password"
-                  />
+                  <div className="relative">
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 pointer-events-none" />
+                    <Input
+                      id="confirmPassword"
+                      type="password"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      onBlur={() => setTouched(t => ({ ...t, confirm: true }))}
+                      aria-invalid={passwordMismatch || undefined}
+                      minLength={8}
+                      className={`h-12 pl-11 bg-white dark:bg-slate-800 rounded-xl focus:ring-2 transition-all ${
+                        passwordMismatch
+                          ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
+                          : 'border-slate-200 dark:border-slate-700 focus:border-sky-500 focus:ring-sky-500/20'
+                      }`}
+                      placeholder="Re-enter your password"
+                      autoComplete="new-password"
+                    />
+                  </div>
                   {passwordMismatch && (
                     <p className="text-xs text-red-600 dark:text-red-400 flex items-center gap-1 mt-1">
                       <AlertCircle className="h-3 w-3" /> Passwords don't match.

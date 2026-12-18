@@ -42,7 +42,7 @@ export function CreateSuperAdminPage() {
       return;
     }
     createSuperAdmin.mutate(
-      { ...form, role: 'SuperAdmin' as const },
+      { ...form, role: 'superAdmin' as const },
       {
         onSuccess: () => {
           toast.success('Super Admin created successfully');
@@ -84,11 +84,11 @@ export function CreateSuperAdminPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="firstName">First Name</Label>
-                  <Input id="firstName" placeholder="Bernard" value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))} />
+                  <Input id="firstName" placeholder="First name" value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="lastName">Last Name</Label>
-                  <Input id="lastName" placeholder="Shihkule" value={form.lastName} onChange={e => setForm(f => ({ ...f, lastName: e.target.value }))} />
+                  <Input id="lastName" placeholder="Last name" value={form.lastName} onChange={e => setForm(f => ({ ...f, lastName: e.target.value }))} />
                 </div>
               </div>
               <div className="space-y-2">

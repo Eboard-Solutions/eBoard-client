@@ -32,10 +32,10 @@ export function DataTableCard({ children, className }: DataTableCardProps) {
 const tableStyles = `
   /* Header strip — muted band with uppercase tracked-out labels */
   .sa-table [data-slot="table-header"] {
-    background: linear-gradient(180deg, hsl(var(--muted) / 0.55) 0%, hsl(var(--muted) / 0.35) 100%);
+    background: linear-gradient(180deg, color-mix(in oklch, var(--muted) 55%, transparent) 0%, color-mix(in oklch, var(--muted) 35%, transparent) 100%);
   }
   .sa-table [data-slot="table-header"] [data-slot="table-row"] {
-    border-bottom: 1px solid hsl(var(--border) / 0.7);
+    border-bottom: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
   }
   .sa-table [data-slot="table-head"] {
     height: 42px;
@@ -44,7 +44,7 @@ const tableStyles = `
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.10em;
-    color: hsl(var(--muted-foreground));
+    color: var(--muted-foreground);
   }
 
   /* Body cells — tighter, more uniform vertical rhythm */
@@ -56,34 +56,34 @@ const tableStyles = `
 
   /* Row dividers + hover wash + subtle striping */
   .sa-table [data-slot="table-body"] [data-slot="table-row"] {
-    border-bottom: 1px solid hsl(var(--border) / 0.45);
+    border-bottom: 1px solid color-mix(in oklch, var(--border) 45%, transparent);
     transition: background-color 140ms ease;
   }
   .sa-table [data-slot="table-body"] [data-slot="table-row"]:last-child {
     border-bottom: 0;
   }
   .sa-table [data-slot="table-body"] [data-slot="table-row"]:hover {
-    background-color: hsl(var(--muted) / 0.45);
+    background-color: color-mix(in oklch, var(--muted) 45%, transparent);
   }
   .sa-table [data-slot="table-body"] [data-slot="table-row"]:nth-child(even) {
-    background-color: hsl(var(--muted) / 0.18);
+    background-color: color-mix(in oklch, var(--muted) 18%, transparent);
   }
   .sa-table [data-slot="table-body"] [data-slot="table-row"]:nth-child(even):hover {
-    background-color: hsl(var(--muted) / 0.55);
+    background-color: color-mix(in oklch, var(--muted) 55%, transparent);
   }
 
   /* Dark-mode tweaks — borders are too harsh otherwise */
   .dark .sa-table [data-slot="table-body"] [data-slot="table-row"] {
-    border-bottom-color: hsl(var(--border) / 0.35);
+    border-bottom-color: color-mix(in oklch, var(--border) 35%, transparent);
   }
   .dark .sa-table [data-slot="table-body"] [data-slot="table-row"]:nth-child(even) {
-    background-color: hsl(var(--muted) / 0.22);
+    background-color: color-mix(in oklch, var(--muted) 22%, transparent);
   }
 
   /* Avatar/icon tiles inside cells — give them a soft ring */
   .sa-table [data-slot="table-cell"] .sa-tile {
     box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, 0 1px 2px rgba(15,23,42,0.06);
-    border: 1px solid hsl(var(--border) / 0.6);
+    border: 1px solid color-mix(in oklch, var(--border) 60%, transparent);
   }
 
   /* Status badges inside the table — tighter, more readable */
@@ -97,7 +97,7 @@ const tableStyles = `
 
   /* The "#" column is purely positional — make it whisper */
   .sa-table [data-slot="table-cell"]:first-child {
-    color: hsl(var(--muted-foreground) / 0.65);
+    color: color-mix(in oklch, var(--muted-foreground) 65%, transparent);
     font-variant-numeric: tabular-nums;
     font-size: 11.5px;
     font-weight: 600;

@@ -8,6 +8,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
 
   /* Core colors – used application-wide */
   --color-background: var(--background);
@@ -25,6 +26,11 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -75,6 +81,14 @@
   --accent-foreground: oklch(22% 0.04 260);
 
   --destructive: oklch(58% 0.24 27);
+  --destructive-foreground: oklch(98.5% 0.006 260);
+
+  --warning: oklch(75% 0.15 75);
+  --warning-foreground: oklch(15% 0 0);
+
+  --success: oklch(72% 0.15 160);
+  --success-foreground: oklch(98.5% 0.006 260);
+
   --border: oklch(92% 0.012 255);
   --input: oklch(97% 0.008 250);
   --ring: oklch(68% 0.14 260 / 0.45);
@@ -123,6 +137,13 @@
   --accent-foreground: oklch(96% 0.008 260);
 
   --destructive: oklch(68% 0.19 25);
+  --destructive-foreground: oklch(98.5% 0.006 260);
+
+  --warning: oklch(75% 0.15 75);
+  --warning-foreground: oklch(15% 0 0);
+
+  --success: oklch(72% 0.15 160);
+  --success-foreground: oklch(98.5% 0.006 260);
 
   --border: oklch(100% 0 0 / 0.14);
   --input: oklch(100% 0 0 / 0.18);
@@ -221,4 +242,42 @@
   .auth-page button:not([disabled]):hover {
     filter: brightness(1.06);
   }
+}
+
+/* ───────────────────────────────────────────────
+   Glassmorphism utilities
+─────────────────────────────────────────────── */
+.glass {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.glass-strong {
+  background: var(--card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+}
+
+/* ───────────────────────────────────────────────
+   Custom scrollbar
+─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground);
 }

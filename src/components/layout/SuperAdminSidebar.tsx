@@ -172,9 +172,9 @@ export function SuperAdminSidebar({ className }: { className?: string }) {
   });
 
   useEffect(() => {
-    // Only persist desktop preference; on tablet `collapsed` is forced true.
     if (!isTablet && !isMobile) {
       localStorage.setItem('sa-sidebar-collapsed', String(collapsedPref));
+      window.dispatchEvent(new Event('eboard:sa-sidebar-toggle'));
     }
   }, [collapsedPref, isTablet, isMobile]);
 
@@ -334,6 +334,14 @@ export function SuperAdminSidebar({ className }: { className?: string }) {
                   </span>
                 </div>
                 <div className="p-1.5">
+                  <Link
+                    href="/super-admin/settings"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="w-full flex items-center gap-2.5 rounded-xl px-3 py-[9px] text-[12px] font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                  >
+                    <Settings className="h-[14px] w-[14px] shrink-0" />
+                    Settings
+                  </Link>
                   <div className="my-1 h-px bg-gray-100 dark:bg-gray-800" />
                   <button
                     role="menuitem"

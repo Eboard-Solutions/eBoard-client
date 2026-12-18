@@ -49,11 +49,11 @@ function StatCard({ icon: Icon, label, value, subtext, color }: {
 
 export function SuperAdminDashboard() {
   const [, setLocation] = useLocation();
-  const { data: usersResponse = [], isLoading: loadingUsers } = useUsers();
+  const { data: usersResponse = [], isLoading: loadingUsers, error: usersError } = useUsers();
   const users = Array.isArray(usersResponse) ? usersResponse : (usersResponse?.data ?? []);
-  const { data: orgs = [], isLoading: loadingOrgs } = useOrganisations();
+  const { data: orgs = [], isLoading: loadingOrgs, error: orgsError } = useOrganisations();
   const { data: pendingOrgs = [], isLoading: loadingPending } = usePendingOrganisations();
-  const { data: analyticsRaw } = useAnalytics();
+  const { data: analyticsRaw, error: analyticsError } = useAnalytics();
   const { data: financeRaw } = useFinanceOverview();
 
   const analytics = analyticsRaw as AnalyticsData | undefined;
@@ -88,6 +88,17 @@ export function SuperAdminDashboard() {
           { label: 'Active Users',  value: activeUsers.length,  icon: TrendingUp },
         ]}
       />
+
+      {(usersError || orgsError || analyticsError) && (
+        <Card className="border-0 shadow-sm border-l-4 border-l-amber-500">
+          <CardContent className="p-4 flex items-center gap-3">
+            <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0" />
+            <p className="text-sm text-gray-700 dark:text-gray-300">
+              Some data could not be loaded. The dashboard may show incomplete information.
+            </p>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Detail Cards — extra context below the hero stats */}
       {isLoading ? (
@@ -345,7 +356,7 @@ export function SuperAdminDashboard() {
             {/* <Button variant="outline" className="h-auto py-4 flex flex-col gap-2 hover:border-blue-300 hover:bg-blue-50 dark:hover:border-blue-700 dark:hover:bg-blue-900/20" onClick={() => setLocation('/super-admin/meetings')}>
               <Calendar className="h-5 w-5 text-blue-500" />
               <span className="text-xs font-medium">Meetings</span>
-            </Button>
+            </Button> */}
             {/* <Button variant="outline" className="h-auto py-4 flex flex-col gap-2 hover:border-green-300 hover:bg-green-50 dark:hover:border-green-700 dark:hover:bg-green-900/20" onClick={() => setLocation('/super-admin/tasks')}>
               <ListTodo className="h-5 w-5 text-green-500" />
               <span className="text-xs font-medium">Tasks</span>

@@ -42,7 +42,7 @@ const roleBadge: Record<string, string> = {
 const DEFAULT_ROLE_BADGE = 'bg-gray-100 text-gray-700 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700';
 
 export function UsersManagement() {
-  const { data: usersResponse = [] as any, isLoading } = useUsers();
+  const { data: usersResponse = [] as User[], isLoading } = useUsers();
   const users = Array.isArray(usersResponse) ? usersResponse : (usersResponse?.data ?? []);
   const deleteUser = useDeleteUser();
   const changeRole = useChangeRole();

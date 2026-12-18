@@ -49,7 +49,19 @@ function useCountdown(deadline?: string) {
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
-// Stat Card
+const iconBgMap: Record<string, string> = {
+  'bg-indigo-500': 'bg-indigo-100 dark:bg-indigo-500/20',
+  'bg-violet-500': 'bg-violet-100 dark:bg-violet-500/20',
+  'bg-emerald-500': 'bg-emerald-100 dark:bg-emerald-500/20',
+  'bg-amber-500': 'bg-amber-100 dark:bg-amber-500/20',
+};
+const iconTextMap: Record<string, string> = {
+  'bg-indigo-500': 'text-indigo-500',
+  'bg-violet-500': 'text-violet-500',
+  'bg-emerald-500': 'text-emerald-500',
+  'bg-amber-500': 'text-amber-500',
+};
+
 function StatCard({
   icon: Icon, label, value, sub, color, delay = 0,
 }: {
@@ -68,8 +80,8 @@ function StatCard({
           <p className="text-3xl font-black tabular-nums text-foreground">{value}</p>
           {sub && <p className="text-xs text-muted-foreground mt-1 font-medium">{sub}</p>}
         </div>
-        <div className={`h-11 w-11 rounded-xl flex items-center justify-center ${color.replace('bg-', 'bg-').replace('-500', '-100')} dark:bg-opacity-20`}>
-          <Icon className={`h-5 w-5 ${color.replace('bg-', 'text-')}`} />
+        <div className={`h-11 w-11 rounded-xl flex items-center justify-center ${iconBgMap[color] ?? 'bg-gray-100 dark:bg-gray-800'}`}>
+          <Icon className={`h-5 w-5 ${iconTextMap[color] ?? 'text-gray-500'}`} />
         </div>
       </div>
     </div>

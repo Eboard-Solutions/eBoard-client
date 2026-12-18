@@ -196,7 +196,7 @@ export function NotificationsPage() {
                     className={cn('h-10 w-10 rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-[1.02]', color)}
                     aria-label={`Open ${n.title}`}
                   >
-                    <Icon className="h-4.5 w-4.5" />
+                    <Icon className="h-[18px] w-[18px]" />
                   </button>
                   <button
                     type="button"

@@ -350,7 +350,7 @@ export function Topbar({ sidebarCollapsed: sidebarCollapsedProp }: TopbarProps =
       ? 'left-[68px]'
       : sidebarCollapsed
         ? 'left-[68px]'
-        : 'left-[248px]';
+        : 'left-64';
 
   return (
     <header

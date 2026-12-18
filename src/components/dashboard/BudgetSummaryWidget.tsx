@@ -76,7 +76,7 @@ export function BudgetSummaryWidget({ budgetSummary }: BudgetSummaryWidgetProps)
         {/* Budget Status */}
         <div className="pt-2 border-t border-border">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Fiscal Year 2024</span>
+            <span className="text-muted-foreground">Fiscal Year {new Date().getFullYear()}</span>
             {budgetSummary.percentage > 90 ? (
               <span className="text-destructive font-medium">Action Required</span>
             ) : budgetSummary.percentage > 75 ? (

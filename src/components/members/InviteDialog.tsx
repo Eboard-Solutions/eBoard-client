@@ -185,7 +185,7 @@ export default function InviteDialog({
           <Mail className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
           <p className="text-xs text-blue-700 dark:text-blue-300 leading-relaxed">
             Each recipient will receive a secure activation link
-            {orgCode ? ` along with the organisation code <strong>${orgCode}</strong> needed to log in` : ''}.
+            {orgCode ? <> along with the organisation code <strong>{orgCode}</strong> needed to log in</> : ''}.
             They will set their own password when they accept.
           </p>
         </div>

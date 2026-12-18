@@ -264,7 +264,7 @@ export function OrganisationsManagement() {
                             <TableCell>
                               <div className="flex items-center gap-3">
                                 <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-violet-100 to-indigo-100 dark:from-violet-900/40 dark:to-indigo-900/40 flex items-center justify-center flex-shrink-0">
-                                  <Building2 className="h-4.5 w-4.5 text-violet-600 dark:text-violet-400" />
+                                  <Building2 className="h-[18px] w-[18px] text-violet-600 dark:text-violet-400" />
                                 </div>
                                 <div>
                                   <p className="text-sm font-semibold text-gray-900 dark:text-white">
