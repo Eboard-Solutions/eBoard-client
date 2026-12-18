@@ -91,45 +91,45 @@ const STYLES = `
 .db-card {
   background: hsl(var(--card));
   border: 1px solid hsl(var(--border) / 0.6);
-  border-radius: 16px;
-  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-  box-shadow: 0 1px 2px hsl(220 40% 20% / 0.04), 0 0 0 1px hsl(220 30% 90% / 0);
+  border-radius: 18px;
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  box-shadow: 0 1px 3px hsl(220 40% 20% / 0.04), 0 0 0 1px hsl(220 30% 90% / 0);
 }
 .db-card:hover {
-  box-shadow: 0 10px 32px hsl(var(--foreground) / 0.06), 0 1px 2px hsl(var(--foreground) / 0.04);
-  transform: translateY(-1px);
+  box-shadow: 0 12px 36px hsl(var(--foreground) / 0.07), 0 2px 4px hsl(var(--foreground) / 0.03);
+  transform: translateY(-2px);
   border-color: hsl(var(--border) / 0.9);
 }
 .db-card-flat {
   background: hsl(var(--card));
   border: 1px solid hsl(var(--border) / 0.55);
-  border-radius: 16px;
+  border-radius: 18px;
 }
 
 /* Glass surface */
 .db-glass {
   background: hsl(var(--card) / 0.72);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
   border: 1px solid hsl(var(--border) / 0.5);
-  border-radius: 16px;
+  border-radius: 18px;
 }
 
 /* ─── Light-mode polish ─────────────────────────────────────────────────── */
 :root:not(.dark) .db-card {
-  background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
-  border-color: hsl(220 22% 90%);
-  box-shadow:
-    0 1px 0 hsl(220 30% 100% / 0.7) inset,
-    0 1px 2px hsl(220 40% 30% / 0.04),
-    0 1px 3px hsl(220 40% 30% / 0.03);
-}
-:root:not(.dark) .db-card:hover {
-  border-color: hsl(220 22% 84%);
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfe 100%);
+  border-color: hsl(220 24% 91%);
   box-shadow:
     0 1px 0 hsl(220 30% 100% / 0.8) inset,
-    0 14px 36px hsl(232 60% 30% / 0.10),
-    0 4px 10px hsl(232 60% 30% / 0.05);
+    0 1px 3px hsl(220 40% 30% / 0.05),
+    0 2px 4px hsl(220 40% 30% / 0.03);
+}
+:root:not(.dark) .db-card:hover {
+  border-color: hsl(220 24% 82%);
+  box-shadow:
+    0 1px 0 hsl(220 30% 100% / 0.9) inset,
+    0 16px 40px hsl(232 60% 28% / 0.12),
+    0 4px 12px hsl(232 60% 28% / 0.06);
 }
 :root:not(.dark) .db-card-flat {
   background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
@@ -164,9 +164,9 @@ const STYLES = `
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(900px 500px at 12% -10%, hsl(239 90% 70% / 0.10), transparent 60%),
-    radial-gradient(700px 420px at 95% 0%,  hsl(269 85% 70% / 0.09), transparent 60%),
-    radial-gradient(800px 500px at 50% 100%, hsl(196 85% 65% / 0.07), transparent 60%);
+    radial-gradient(1000px 600px at 8% -15%, hsl(239 90% 68% / 0.08), transparent 55%),
+    radial-gradient(800px 480px at 92% -5%, hsl(269 85% 68% / 0.07), transparent 55%),
+    radial-gradient(900px 500px at 50% 105%, hsl(196 85% 62% / 0.05), transparent 55%);
 }
 
 /* Gradient ring for premium cards */
@@ -280,14 +280,14 @@ const STYLES = `
 .db-fab {
   position: fixed; right: 24px; bottom: 24px; z-index: 40;
   width: 56px; height: 56px; border-radius: 18px;
-  background: linear-gradient(135deg, hsl(239 84% 60%), hsl(269 84% 60%));
+  background: linear-gradient(135deg, hsl(239 84% 56%), hsl(269 84% 56%));
   color: white;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 12px 32px hsl(239 84% 60% / 0.45), 0 2px 6px hsl(239 84% 60% / 0.2);
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 12px 32px hsl(239 84% 50% / 0.4), 0 2px 6px hsl(239 84% 50% / 0.2);
+  transition: transform 0.25s cubic-bezier(0.34,1.6,0.64,1), box-shadow 0.25s;
 }
-.db-fab:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 18px 40px hsl(239 84% 60% / 0.5); }
-.db-fab:active { transform: scale(0.96); }
+.db-fab:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 20px 44px hsl(239 84% 50% / 0.45); }
+.db-fab:active { transform: scale(0.95); }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
@@ -447,7 +447,7 @@ function LiveClock() {
     return () => clearInterval(t);
   }, []);
   return (
-    <div className="shrink-0 rounded-2xl border border-border/50 bg-muted/30 px-5 py-4 text-center min-w-[132px] backdrop-blur-sm">
+    <div className="shrink-0 rounded-2xl border border-border/40 bg-muted/25 px-5 py-4 text-center min-w-[136px] backdrop-blur-md">
       <p className="text-2xl font-bold tabular-nums tracking-tight leading-none text-foreground">
         {now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true })}
       </p>
@@ -678,7 +678,7 @@ function WelcomeBanner({ userName, subtitle, role }: {
   subtitle: string;
   role: 'super' | 'admin' | 'user';
 }) {
-  const greetings = ['Good to see you', 'Welcome back', 'Ready to lead', 'Let\'s get started'];
+  const greetings = ['Good to see you', 'Welcome back', 'Ready to lead', 'Let\'s make progress'];
   const [tick, setTick] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setTick(p => p + 1), 6000);
@@ -728,14 +728,14 @@ function WelcomeBanner({ userName, subtitle, role }: {
             <LivePresence count={4} />
           </div>
 
-          <h1 className="text-[2rem] sm:text-[2.4rem] font-black tracking-tight leading-tight"
+          <h1 className="text-[2rem] sm:text-[2.6rem] font-black tracking-tight leading-tight"
             style={{
-              background: 'linear-gradient(128deg, hsl(var(--foreground)) 0%, hsl(var(--foreground)/0.55) 40%, hsl(var(--primary)) 60%, hsl(var(--foreground)) 100%)',
+              background: 'linear-gradient(128deg, hsl(var(--foreground)) 0%, hsl(var(--foreground)/0.5) 35%, hsl(var(--primary)) 55%, hsl(var(--foreground)/0.7) 80%, hsl(var(--foreground)) 100%)',
               backgroundSize: '200% auto',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
-              animation: 'db-grad-pan 8s linear infinite',
+              animation: 'db-grad-pan 10s linear infinite',
             }}
           >
             {userName?.split(' ')[0] ?? 'Welcome'}{' '}
@@ -919,7 +919,7 @@ function StatCard({ title, value, icon: Icon, sub, variant = 'indigo', delay = 0
       onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') onClick(); } : undefined}
     >
       <div className="flex items-start justify-between gap-3 mb-3">
-        <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${v.icon} transition-transform duration-200 group-hover:scale-110`}>
+        <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] ${v.icon} transition-transform duration-250 group-hover:scale-110`}>
           <Icon className="h-5 w-5" />
         </div>
         <div className="flex items-center gap-2">
@@ -1186,7 +1186,7 @@ function SuperAdminDashboard({ currentUser }: { currentUser: Record<string, unkn
       <div className="db-fade-up flex items-start gap-3">
         <div className="flex-1 min-w-0">
           <WelcomeBanner userName={userName} role="super"
-            subtitle="Platform-wide overview — manage organisations, users and system health." />
+            subtitle="Platform-wide overview — manage organizations, monitor system health, and oversee all governance activity." />
         </div>
         <div className="mt-1 shrink-0">
           <AnnouncementBell announcements={announcements} />
@@ -1404,7 +1404,7 @@ function OrgAdminDashboard({ currentUser }: { currentUser: Record<string, unknow
       <div className="db-fade-up flex items-start gap-3">
         <div className="flex-1 min-w-0">
           <WelcomeBanner userName={userName} role="admin"
-            subtitle="Manage your organisation — track meetings, tasks, budget and board activity." />
+            subtitle="Manage your organization — track meetings, tasks, budget, and board activity all in one place." />
         </div>
         <div className="mt-1 flex shrink-0 items-center gap-2">
           <Button
@@ -1609,7 +1609,7 @@ function UserDashboard({ currentUser }: { currentUser: Record<string, unknown> }
       <div className="db-fade-up flex items-start gap-3">
         <div className="flex-1 min-w-0">
           <WelcomeBanner userName={userName} role="user"
-            subtitle="Stay on top of your meetings, tasks and board commitments." />
+            subtitle="Stay on top of your meetings, tasks, and board commitments — everything in one view." />
         </div>
         <div className="mt-1 shrink-0">
           <AnnouncementBell announcements={announcements} />
